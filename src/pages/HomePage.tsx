@@ -156,32 +156,32 @@ export default function HomePage() {
               name: "Luke Kelly",
               role: "Auburn Homeowner",
               label: "Weekly Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/outdoors-portrait-young-attractive-bearded-caucasian-male-gardener-smiling-sitting-grass-garden_176420-19940.jpg",
-              imageAlt: "Outdoors portrait of young attractive bearded caucasian male gardener smiling, sitting on grass in garden."
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698039-tihkwubp.jpg",
+              imageAlt: "Lush mowed green lawn path with vibrant flower beds"
             },
             {
               quote: "Pro Lawns handles our office park grass mowing. They are punctual, thorough, and leave our property looking immaculate every single week.",
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-serene-mid-adult-man-lying-grass_74855-19379.jpg",
-              imageAlt: "Portrait of serene mid adult man lying on grass"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-biphfvc9.jpg",
+              imageAlt: "Brick home with manicured green lawn and stone retaining wall flower beds"
             },
             {
               quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
               name: "Owen Carter",
               role: "Residential Client",
               label: "Lawn Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/happy-woman-enjoying-life-field-with-flowers-nature-beauty-blue-cloudy-sky-colorful-field-with-flowers-outdoor-lifestyle-freedom-concept-woman-summer-field_1391-668.jpg",
-              imageAlt: "Happy woman enjoying the life in the field with flowers. Nature beauty, blue cloudy sky and colorful field with flowers."
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-shm588wd.jpg",
+              imageAlt: "Landscaped lawn with stone walkway, small pond and Japanese maple tree"
             },
             {
               quote: "Great communication, fair pricing, and flawless grass cutting every single time. They never miss a week and always blow off the driveway.",
               name: "Molly Shaw",
               role: "Auburn Resident",
               label: "Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/people-helping-each-other-community_23-2149139734.jpg",
-              imageAlt: "People helping each other in the community"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698041-bz4hjqnd.jpg",
+              imageAlt: "Manicured commercial lawn property with blooming red flowers and pond background"
             }
           ]}
         />
