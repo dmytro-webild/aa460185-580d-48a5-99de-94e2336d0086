@@ -35,8 +35,8 @@ const FooterFieldWordmark = ({
   ],
   copyright = "2025 Mossline. All rights reserved",
   backToTop = "Back to top",
-  imageSrc = "https://images.pexels.com/photos/2108845/pexels-photo-2108845.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "",
+  imageSrc = "https://img.b2bpic.net/free-photo/crop-woman-adjusting-waist-bag_23-2147714892.jpg",
+  imageAlt = "Crop woman adjusting waist bag",
   ariaLabel = "Site footer",
   className,
 }: FooterFieldWordmarkProps) => {
