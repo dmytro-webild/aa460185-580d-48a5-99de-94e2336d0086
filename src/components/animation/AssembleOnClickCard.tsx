@@ -23,6 +23,7 @@ type Dot = {
   driftVyRatio: number;
   currX: number;
   currY: number;
+  assembledProgress: number; // 0 (scattered) -> 1 (assembled in home position)
   r: number;
   g: number;
   b: number;
@@ -38,37 +39,29 @@ export default function AssembleOnClickCard({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const [isAssembled, setIsAssembled] = useState(false);
   const [fadePhoto, setFadePhoto] = useState(false);
+  const [assemblyPercent, setAssemblyPercent] = useState(0);
 
-  const isAssembledRef = useRef(isAssembled);
-
-  useEffect(() => {
-    isAssembledRef.current = isAssembled;
-  }, [isAssembled]);
-
-  const progressRef = useRef(0);
   const lastTimeRef = useRef<number | null>(null);
   const isIntersectingRef = useRef(true);
   const cursorRef = useRef({ x: 0, y: 0, active: false });
   const dotsRef = useRef<Dot[]>([]);
-  const gridDimRef = useRef({ cols: 130, rows: 95 });
+  const gridDimRef = useRef({ cols: 120, rows: 90 });
 
-  // Fallback procedural lawn colors if image pixel data is restricted or loading
+  // Fallback procedural lawn colors if image pixel data is loading or restricted
   const getFallbackColor = (gx: number, gy: number, cols: number, rows: number) => {
     const rx = gx / cols;
     const ry = gy / rows;
-    const r = Math.floor(15 + 40 * Math.sin(rx * Math.PI * 2) + 20 * ry);
-    const g = Math.floor(120 + 80 * Math.cos(ry * Math.PI * 2) + 40 * rx);
+    const r = Math.floor(15 + 45 * Math.sin(rx * Math.PI * 2) + 20 * ry);
+    const g = Math.floor(125 + 85 * Math.cos(ry * Math.PI * 2) + 40 * rx);
     const b = Math.floor(20 + 35 * Math.sin((rx + ry) * Math.PI));
     return { r, g, b };
   };
 
   const initDots = useCallback((imgElement?: HTMLImageElement) => {
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    // Desktop >= 12,000 dots, Mobile >= 5,000 dots
-    const cols = isMobile ? 80 : 130;
-    const rows = isMobile ? 65 : 95;
+    const cols = isMobile ? 70 : 120;
+    const rows = isMobile ? 52 : 90;
     gridDimRef.current = { cols, rows };
 
     let pixelData: Uint8ClampedArray | null = null;
@@ -92,8 +85,8 @@ export default function AssembleOnClickCard({
       for (let gx = 0; gx < cols; gx++) {
         const homeXRatio = gx / (cols - 1);
         const homeYRatio = gy / (rows - 1);
-        const scatterXRatio = 0.03 + Math.random() * 0.94;
-        const scatterYRatio = 0.03 + Math.random() * 0.94;
+        const scatterXRatio = 0.02 + Math.random() * 0.96;
+        const scatterYRatio = 0.02 + Math.random() * 0.96;
         const driftVxRatio = (Math.random() - 0.5) * 0.0003;
         const driftVyRatio = (Math.random() - 0.5) * 0.0003;
 
@@ -124,6 +117,7 @@ export default function AssembleOnClickCard({
           driftVyRatio,
           currX: scatterXRatio,
           currY: scatterYRatio,
+          assembledProgress: 0,
           r,
           g,
           b,
@@ -131,6 +125,8 @@ export default function AssembleOnClickCard({
       }
     }
     dotsRef.current = dots;
+    setAssemblyPercent(0);
+    setFadePhoto(false);
   }, []);
 
   // IntersectionObserver for pausing animation when off-screen
@@ -168,6 +164,7 @@ export default function AssembleOnClickCard({
     if (reduceMotion) return;
 
     let rafId: number;
+    let lastPercentUpdate = 0;
 
     const render = () => {
       rafId = requestAnimationFrame(render);
@@ -201,101 +198,116 @@ export default function AssembleOnClickCard({
       const dt = Math.min((now - lastTimeRef.current) / 1000, 0.05);
       lastTimeRef.current = now;
 
-      // Update progress over 1.4 seconds
-      if (isAssembledRef.current) {
-        if (progressRef.current < 1.0) {
-          progressRef.current = Math.min(1.0, progressRef.current + dt / 1.4);
-          if (progressRef.current >= 1.0) {
-            setFadePhoto(true);
-          }
-        }
-      } else {
-        if (progressRef.current > 0.0) {
-          progressRef.current = Math.max(0.0, progressRef.current - dt / 1.4);
-        }
-      }
-
-      const p = progressRef.current;
-      // Ease-out curve: 1 - (1 - t)^3
-      const easeP = 1 - Math.pow(1 - p, 3);
-
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const dots = dotsRef.current;
       const { cols, rows } = gridDimRef.current;
       if (dots.length === 0) return;
 
-      // Update positions
+      const cursor = cursorRef.current;
+      const cursorRadius = Math.max(90, Math.min(width, height) * 0.24);
+
+      let assembledCount = 0;
+
+      // Update dot positions & assembly states based on cursor movement
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
 
-        // Drift slowly when scattered
-        if (p < 0.01) {
+        const homeX = dot.homeXRatio * width;
+        const homeY = dot.homeYRatio * height;
+
+        // Check cursor distance if cursor is active over the card
+        if (cursor.active && dot.assembledProgress < 1.0) {
+          const scatX = dot.scatterXRatio * width;
+          const scatY = dot.scatterYRatio * height;
+
+          const easeP = 1 - Math.pow(1 - dot.assembledProgress, 3);
+          const currentPosX = scatX + (homeX - scatX) * easeP;
+          const currentPosY = scatY + (homeY - scatY) * easeP;
+
+          const distHome = Math.hypot(homeX - cursor.x, homeY - cursor.y);
+          const distCurr = Math.hypot(currentPosX - cursor.x, currentPosY - cursor.y);
+          const minDist = Math.min(distHome, distCurr);
+
+          if (minDist < cursorRadius) {
+            const intensity = 1 - minDist / cursorRadius;
+            dot.assembledProgress = Math.min(1.0, dot.assembledProgress + dt * (2.2 + intensity * 4.5));
+          }
+        }
+
+        if (dot.assembledProgress >= 0.95) {
+          assembledCount++;
+        }
+
+        // Ambient drift for un-assembled dots
+        if (dot.assembledProgress < 0.05) {
           dot.scatterXRatio += dot.driftVxRatio;
           dot.scatterYRatio += dot.driftVyRatio;
           if (dot.scatterXRatio < 0.02 || dot.scatterXRatio > 0.98) dot.driftVxRatio *= -1;
           if (dot.scatterYRatio < 0.02 || dot.scatterYRatio > 0.98) dot.driftVyRatio *= -1;
         }
 
-        const homeX = dot.homeXRatio * width;
-        const homeY = dot.homeYRatio * height;
+        const easeP = 1 - Math.pow(1 - dot.assembledProgress, 3);
         const scatX = dot.scatterXRatio * width;
         const scatY = dot.scatterYRatio * height;
 
-        let currX = scatX + (homeX - scatX) * easeP;
-        let currY = scatY + (homeY - scatY) * easeP;
-
-        // Desktop cursor hover hint
-        if (!isAssembledRef.current && p < 0.1 && cursorRef.current.active) {
-          const dx = currX - cursorRef.current.x;
-          const dy = currY - cursorRef.current.y;
-          const dist = Math.hypot(dx, dy);
-          const maxDist = 130;
-          if (dist < maxDist) {
-            const inf = (1 - dist / maxDist) * 0.45 * (1 - p);
-            currX += (homeX - currX) * inf;
-            currY += (homeY - currY) * inf;
-          }
-        }
-
-        dot.currX = currX;
-        dot.currY = currY;
+        dot.currX = scatX + (homeX - scatX) * easeP;
+        dot.currY = scatY + (homeY - scatY) * easeP;
       }
 
-      // Draw line-linking effect while dots travel
-      const lineAlpha = Math.sin(p * Math.PI) * 0.4;
-      if (lineAlpha > 0.015) {
-        ctx.lineWidth = 0.6 * dpr;
-        ctx.beginPath();
-        const maxLinkDistSq = (width * 0.08) ** 2;
+      const ratio = assembledCount / dots.length;
+      const currentPct = Math.round(ratio * 100);
 
-        for (let i = 0; i < dots.length; i++) {
-          const dot = dots[i];
+      if (now - lastPercentUpdate > 100) {
+        lastPercentUpdate = now;
+        setAssemblyPercent(currentPct);
+      }
+
+      if (ratio >= 0.94) {
+        setFadePhoto(true);
+      }
+
+      // Draw connecting lines between forming/assembling dots
+      ctx.lineWidth = 0.7 * dpr;
+      ctx.beginPath();
+      const maxLinkDistSq = (width * 0.07) ** 2;
+      let hasLines = false;
+
+      for (let i = 0; i < dots.length; i++) {
+        const dot = dots[i];
+        if (dot.assembledProgress > 0.02 && dot.assembledProgress < 0.98) {
           if (dot.gx < cols - 1) {
             const rightDot = dots[i + 1];
-            const dSq = (dot.currX - rightDot.currX) ** 2 + (dot.currY - rightDot.currY) ** 2;
-            if (dSq < maxLinkDistSq) {
-              ctx.moveTo(dot.currX * dpr, dot.currY * dpr);
-              ctx.lineTo(rightDot.currX * dpr, rightDot.currY * dpr);
+            if (rightDot.assembledProgress > 0.02) {
+              const dSq = (dot.currX - rightDot.currX) ** 2 + (dot.currY - rightDot.currY) ** 2;
+              if (dSq < maxLinkDistSq) {
+                ctx.moveTo(dot.currX * dpr, dot.currY * dpr);
+                ctx.lineTo(rightDot.currX * dpr, rightDot.currY * dpr);
+                hasLines = true;
+              }
             }
           }
           if (dot.gy < rows - 1) {
             const downDot = dots[i + cols];
-            if (downDot) {
+            if (downDot && downDot.assembledProgress > 0.02) {
               const dSq = (dot.currX - downDot.currX) ** 2 + (dot.currY - downDot.currY) ** 2;
               if (dSq < maxLinkDistSq) {
                 ctx.moveTo(dot.currX * dpr, dot.currY * dpr);
                 ctx.lineTo(downDot.currX * dpr, downDot.currY * dpr);
+                hasLines = true;
               }
             }
           }
         }
-        ctx.strokeStyle = `rgba(50, 180, 80, ${lineAlpha})`;
+      }
+
+      if (hasLines) {
+        ctx.strokeStyle = `rgba(16, 185, 129, 0.35)`;
         ctx.stroke();
       }
 
       // Render dots
-      const dotSize = Math.max(1.1, (width / cols) * 0.85) * dpr;
+      const dotSize = Math.max(1.1, (width / cols) * 0.88) * dpr;
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
         ctx.fillStyle = `rgb(${dot.r},${dot.g},${dot.b})`;
@@ -312,43 +324,53 @@ export default function AssembleOnClickCard({
     return () => cancelAnimationFrame(rafId);
   }, [reduceMotion]);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch") return;
-    const rect = e.currentTarget.getBoundingClientRect();
+  const updateCursorPosition = (clientX: number, clientY: number, target: HTMLDivElement) => {
+    const rect = target.getBoundingClientRect();
     cursorRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: clientX - rect.left,
+      y: clientY - rect.top,
       active: true,
     };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    updateCursorPosition(e.clientX, e.clientY, e.currentTarget);
   };
 
   const handlePointerLeave = () => {
     cursorRef.current.active = false;
   };
 
-  const handleClick = () => {
-    if (reduceMotion) {
-      setIsAssembled((prev) => !prev);
-      setFadePhoto((prev) => !prev);
-      return;
-    }
-
-    if (isAssembled) {
+  const handleResetOrCreate = () => {
+    if (reduceMotion) return;
+    const dots = dotsRef.current;
+    if (fadePhoto || assemblyPercent >= 90) {
+      // Reset back to scattered state so user can re-assemble
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].assembledProgress = 0;
+        dots[i].scatterXRatio = 0.02 + Math.random() * 0.96;
+        dots[i].scatterYRatio = 0.02 + Math.random() * 0.96;
+      }
       setFadePhoto(false);
-      setIsAssembled(false);
+      setAssemblyPercent(0);
     } else {
-      setIsAssembled(true);
+      // Quick assemble remaining dots
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].assembledProgress = 1.0;
+      }
+      setFadePhoto(true);
+      setAssemblyPercent(100);
     }
   };
 
   return (
     <div
       ref={containerRef}
-      onClick={handleClick}
+      onClick={handleResetOrCreate}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn(
-        "relative overflow-hidden rounded-[20px] bg-card text-card-foreground shadow-md transition-all cursor-pointer group select-none",
+        "relative overflow-hidden rounded-[20px] bg-card text-card-foreground shadow-md transition-all cursor-crosshair group select-none",
         className
       )}
     >
@@ -357,8 +379,8 @@ export default function AssembleOnClickCard({
         src={imageSrc}
         alt={imageAlt}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover transition-opacity duration-400 pointer-events-none",
-          fadePhoto || (reduceMotion && isAssembled) ? "opacity-100 z-10" : "opacity-0 z-0"
+          "absolute inset-0 h-full w-full object-cover transition-opacity duration-500 pointer-events-none",
+          fadePhoto || reduceMotion ? "opacity-100 z-10" : "opacity-0 z-0"
         )}
       />
 
@@ -367,25 +389,35 @@ export default function AssembleOnClickCard({
         <canvas
           ref={canvasRef}
           className={cn(
-            "absolute inset-0 h-full w-full pointer-events-none transition-opacity duration-400",
+            "absolute inset-0 h-full w-full pointer-events-none transition-opacity duration-500",
             fadePhoto ? "opacity-0 z-0" : "opacity-100 z-10"
           )}
         />
       )}
 
       {/* Pill label */}
-      <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 font-mono text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md transition-opacity duration-300 pointer-events-none">
+      <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 font-mono text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md transition-all duration-300 pointer-events-none">
         <span
           className={cn(
-            "size-2 rounded-full",
-            isAssembled ? "bg-emerald-500" : "bg-emerald-600 animate-pulse"
+            "size-2 rounded-full transition-colors",
+            fadePhoto || assemblyPercent >= 95
+              ? "bg-emerald-500"
+              : assemblyPercent > 0
+              ? "bg-emerald-400 animate-pulse"
+              : "bg-emerald-600 animate-ping"
           )}
         />
-        <span>{isAssembled ? "Tap to scatter" : "Tap to assemble"}</span>
+        <span>
+          {fadePhoto || assemblyPercent >= 95
+            ? "100% Assembled • Click to scatter"
+            : assemblyPercent > 0
+            ? `Assembling ${assemblyPercent}% • Sweep cursor`
+            : "Move cursor to assemble"}
+        </span>
       </div>
 
       {/* Caption overlay */}
-      <div className="absolute bottom-3 left-3 z-20 max-w-[calc(100%-140px)] rounded-xl bg-white/85 px-3.5 py-2 backdrop-blur-md shadow-sm border border-black/5 pointer-events-none">
+      <div className="absolute bottom-3 left-3 z-20 max-w-[calc(100%-150px)] sm:max-w-[calc(100%-180px)] rounded-xl bg-white/85 px-3.5 py-2 backdrop-blur-md shadow-sm border border-black/5 pointer-events-none">
         <p className="font-sans text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
           {caption}
         </p>
