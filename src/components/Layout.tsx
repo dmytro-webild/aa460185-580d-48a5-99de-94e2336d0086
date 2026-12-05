@@ -114,8 +114,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 Pro Lawns Inc. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15544.jpg"
-          imageAlt="Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t"
+          imageSrc="https://img.b2bpic.net/free-photo/bench-relax-front-green-grass-yard_53876-14175.jpg"
+          imageAlt="Bench for relax in front of the green grass yard"
           ariaLabel="Site footer"
         />
       </footer>
