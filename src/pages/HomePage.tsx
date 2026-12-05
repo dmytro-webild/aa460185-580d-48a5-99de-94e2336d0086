@@ -47,21 +47,21 @@ export default function HomePage() {
             {
               label: "Commercial Mowing",
               title: "Commercial Property Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=1",
               imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
               label: "Flexible Cuts",
               title: "Bi-Weekly Lawn Cut & Edging",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=2",
               imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
               label: "Field & Acreage",
               title: "Large Acreage & Field Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=3",
               imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
