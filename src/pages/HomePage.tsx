@@ -138,10 +138,6 @@ export default function HomePage() {
               title: "Every mowing service includes edge trimming, string clipping, and complete hard surface blowdown."
             }
           ]}
-          scanLabel="Mower Health"
-          scanMeta="Turf Cut"
-          meterValue={33}
-          meterUnit="yrs"
           readout={{
             label: "Lawns mowed in Auburn",
             value: 1000,
@@ -229,7 +225,6 @@ export default function HomePage() {
           title="Request Your Free Lawn Mowing Quote"
           submitText="Request Mowing Quote"
           successText="Thank you. Our mowing team will contact you shortly."
-          readout="Auburn, AL 36830"
           sendingText="Sending quote request..."
           errorText="Could not send. Please call us at (334) 821-5296."
           labels={{
