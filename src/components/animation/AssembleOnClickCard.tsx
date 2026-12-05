@@ -44,9 +44,12 @@ export default function AssembleOnClickCard({
 
   const lastTimeRef = useRef<number | null>(null);
   const isIntersectingRef = useRef(true);
-  const cursorRef = useRef({ x: 0, y: 0, active: false });
+  const cursorRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false });
+  const prevCursorRef = useRef<{ x: number; y: number } | null>(null);
   const dotsRef = useRef<Dot[]>([]);
   const gridDimRef = useRef({ cols: 120, rows: 90 });
+  const loadedImageRef = useRef<HTMLImageElement | null>(null);
+  const maskCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Fallback procedural lawn colors if image pixel data is loading or restricted
   const getFallbackColor = (gx: number, gy: number, cols: number, rows: number) => {
@@ -57,6 +60,27 @@ export default function AssembleOnClickCard({
     const b = Math.floor(20 + 35 * Math.sin((rx + ry) * Math.PI));
     return { r, g, b };
   };
+
+  const clearMaskCanvas = useCallback(() => {
+    const maskCanvas = maskCanvasRef.current;
+    if (maskCanvas) {
+      const maskCtx = maskCanvas.getContext("2d");
+      if (maskCtx) {
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      }
+    }
+  }, []);
+
+  const fillMaskCanvas = useCallback(() => {
+    const maskCanvas = maskCanvasRef.current;
+    if (maskCanvas) {
+      const maskCtx = maskCanvas.getContext("2d");
+      if (maskCtx) {
+        maskCtx.fillStyle = "#ffffff";
+        maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
+      }
+    }
+  }, []);
 
   const initDots = useCallback((imgElement?: HTMLImageElement) => {
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -127,7 +151,8 @@ export default function AssembleOnClickCard({
     dotsRef.current = dots;
     setAssemblyPercent(0);
     setFadePhoto(false);
-  }, []);
+    clearMaskCanvas();
+  }, [clearMaskCanvas]);
 
   // IntersectionObserver for pausing animation when off-screen
   useEffect(() => {
@@ -151,11 +176,12 @@ export default function AssembleOnClickCard({
     img.src = imageSrc;
 
     img.onload = () => {
+      loadedImageRef.current = img;
       initDots(img);
     };
 
     img.onerror = () => {
-      // Retain fallback dots
+      loadedImageRef.current = null;
     };
   }, [imageSrc, initDots]);
 
@@ -190,48 +216,71 @@ export default function AssembleOnClickCard({
         canvas.height = targetCanvasHeight;
       }
 
+      // Initialize or resize offscreen mask canvas
+      if (!maskCanvasRef.current) {
+        maskCanvasRef.current = document.createElement("canvas");
+      }
+      const maskCanvas = maskCanvasRef.current;
+      if (maskCanvas.width !== targetCanvasWidth || maskCanvas.height !== targetCanvasHeight) {
+        maskCanvas.width = targetCanvasWidth;
+        maskCanvas.height = targetCanvasHeight;
+      }
+
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      const maskCtx = maskCanvas.getContext("2d");
+      if (!ctx || !maskCtx) return;
 
       const now = performance.now();
-      if (!lastTimeRef.current) lastTimeRef.current = now;
-      const dt = Math.min((now - lastTimeRef.current) / 1000, 0.05);
       lastTimeRef.current = now;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const dots = dotsRef.current;
       const { cols, rows } = gridDimRef.current;
       if (dots.length === 0) return;
 
       const cursor = cursorRef.current;
-      const cursorRadius = Math.max(90, Math.min(width, height) * 0.24);
+      const cursorRadius = Math.max(70, Math.min(width, height) * 0.22);
+      const scaledRadius = cursorRadius * dpr;
+
+      // Update mask canvas if cursor is active and moving
+      if (cursor.active) {
+        const curX = cursor.x * dpr;
+        const curY = cursor.y * dpr;
+
+        maskCtx.fillStyle = "#ffffff";
+        maskCtx.strokeStyle = "#ffffff";
+        maskCtx.lineWidth = scaledRadius * 2;
+        maskCtx.lineCap = "round";
+
+        if (prevCursorRef.current) {
+          const prevX = prevCursorRef.current.x * dpr;
+          const prevY = prevCursorRef.current.y * dpr;
+          maskCtx.beginPath();
+          maskCtx.moveTo(prevX, prevY);
+          maskCtx.lineTo(curX, curY);
+          maskCtx.stroke();
+        }
+
+        maskCtx.beginPath();
+        maskCtx.arc(curX, curY, scaledRadius, 0, Math.PI * 2);
+        maskCtx.fill();
+
+        prevCursorRef.current = { x: cursor.x, y: cursor.y };
+      } else {
+        prevCursorRef.current = null;
+      }
 
       let assembledCount = 0;
 
-      // Update dot positions & assembly states based on cursor movement
+      // Update dot positions & check if home coordinate is inside cursor reveal radius
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
-
         const homeX = dot.homeXRatio * width;
         const homeY = dot.homeYRatio * height;
 
-        // Check cursor distance if cursor is active over the card
         if (cursor.active && dot.assembledProgress < 1.0) {
-          const scatX = dot.scatterXRatio * width;
-          const scatY = dot.scatterYRatio * height;
-
-          const easeP = 1 - Math.pow(1 - dot.assembledProgress, 3);
-          const currentPosX = scatX + (homeX - scatX) * easeP;
-          const currentPosY = scatY + (homeY - scatY) * easeP;
-
           const distHome = Math.hypot(homeX - cursor.x, homeY - cursor.y);
-          const distCurr = Math.hypot(currentPosX - cursor.x, currentPosY - cursor.y);
-          const minDist = Math.min(distHome, distCurr);
-
-          if (minDist < cursorRadius) {
-            const intensity = 1 - minDist / cursorRadius;
-            dot.assembledProgress = Math.min(1.0, dot.assembledProgress + dt * (2.2 + intensity * 4.5));
+          if (distHome < cursorRadius * 1.15) {
+            dot.assembledProgress = 1.0;
           }
         }
 
@@ -267,7 +316,19 @@ export default function AssembleOnClickCard({
         setFadePhoto(true);
       }
 
-      // Draw connecting lines between forming/assembling dots
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Render photorealistic image masked by maskCanvas
+      const loadedImg = loadedImageRef.current;
+      if (loadedImg && loadedImg.complete) {
+        ctx.save();
+        ctx.drawImage(maskCanvas, 0, 0);
+        ctx.globalCompositeOperation = "source-in";
+        ctx.drawImage(loadedImg, 0, 0, targetCanvasWidth, targetCanvasHeight);
+        ctx.restore();
+      }
+
+      // Draw connecting lines between assembling frontier dots
       ctx.lineWidth = 0.7 * dpr;
       ctx.beginPath();
       const maxLinkDistSq = (width * 0.07) ** 2;
@@ -278,7 +339,7 @@ export default function AssembleOnClickCard({
         if (dot.assembledProgress > 0.02 && dot.assembledProgress < 0.98) {
           if (dot.gx < cols - 1) {
             const rightDot = dots[i + 1];
-            if (rightDot.assembledProgress > 0.02) {
+            if (rightDot.assembledProgress > 0.02 && rightDot.assembledProgress < 0.98) {
               const dSq = (dot.currX - rightDot.currX) ** 2 + (dot.currY - rightDot.currY) ** 2;
               if (dSq < maxLinkDistSq) {
                 ctx.moveTo(dot.currX * dpr, dot.currY * dpr);
@@ -289,7 +350,7 @@ export default function AssembleOnClickCard({
           }
           if (dot.gy < rows - 1) {
             const downDot = dots[i + cols];
-            if (downDot && downDot.assembledProgress > 0.02) {
+            if (downDot && downDot.assembledProgress > 0.02 && downDot.assembledProgress < 0.98) {
               const dSq = (dot.currX - downDot.currX) ** 2 + (dot.currY - downDot.currY) ** 2;
               if (dSq < maxLinkDistSq) {
                 ctx.moveTo(dot.currX * dpr, dot.currY * dpr);
@@ -302,21 +363,23 @@ export default function AssembleOnClickCard({
       }
 
       if (hasLines) {
-        ctx.strokeStyle = `rgba(16, 185, 129, 0.35)`;
+        ctx.strokeStyle = `rgba(16, 185, 129, 0.45)`;
         ctx.stroke();
       }
 
-      // Render dots
+      // Render unassembled dots
       const dotSize = Math.max(1.1, (width / cols) * 0.88) * dpr;
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
-        ctx.fillStyle = `rgb(${dot.r},${dot.g},${dot.b})`;
-        ctx.fillRect(
-          dot.currX * dpr - dotSize / 2,
-          dot.currY * dpr - dotSize / 2,
-          dotSize,
-          dotSize
-        );
+        if (dot.assembledProgress < 0.95) {
+          ctx.fillStyle = `rgb(${dot.r},${dot.g},${dot.b})`;
+          ctx.fillRect(
+            dot.currX * dpr - dotSize / 2,
+            dot.currY * dpr - dotSize / 2,
+            dotSize,
+            dotSize
+          );
+        }
       }
     };
 
@@ -339,6 +402,7 @@ export default function AssembleOnClickCard({
 
   const handlePointerLeave = () => {
     cursorRef.current.active = false;
+    prevCursorRef.current = null;
   };
 
   const handleResetOrCreate = () => {
@@ -353,11 +417,13 @@ export default function AssembleOnClickCard({
       }
       setFadePhoto(false);
       setAssemblyPercent(0);
+      clearMaskCanvas();
     } else {
       // Quick assemble remaining dots
       for (let i = 0; i < dots.length; i++) {
         dots[i].assembledProgress = 1.0;
       }
+      fillMaskCanvas();
       setFadePhoto(true);
       setAssemblyPercent(100);
     }
