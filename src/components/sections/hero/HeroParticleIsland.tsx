@@ -30,8 +30,8 @@ const HeroParticleIsland = ({
   introDelay = 0.2,
   ariaLabel,
   className,
-  imageSrc = "photo://vibrant freshly mowed green lawn with clean sharp stripes under bright sunlight",
-  imageAlt = "Vibrant freshly mowed green lawn with clean sharp stripes in Auburn, AL",
+  imageSrc = "https://img.b2bpic.net/free-photo/piece-turf_1232-919.jpg",
+  imageAlt = "Piece of turf",
   imageCaption = "Interactive Lawn View • Tap to assemble stripes",
 }: HeroParticleIslandProps) => {
   const reduce = Boolean(useReducedMotion());
