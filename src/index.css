@@ -10,14 +10,14 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #22121a;
+  --primary-cta: #0b6638;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #ece4e5;
-  --secondary-cta-text: #22121a;
-  --background-accent: #f3b6c8;
+  --secondary-cta: #e1f3e7;
+  --secondary-cta-text: #0b6638;
+  --background-accent: #22c55e;
 
-  --background: #f6f2f2;
-  --foreground: #22121a;
+  --background: #f2f9f4;
+  --foreground: #092215;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -26,16 +26,16 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #efe8e9;
-  --muted-foreground: #5d4a52;
+  --muted: #e6f4ea;
+  --muted-foreground: #205c3c;
   --accent: var(--background-accent);
-  --accent-foreground: #22121a;
-  --deep: #110a0d;
+  --accent-foreground: #052e16;
+  --deep: #082416;
   --deep-foreground: #ffffff;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
-  --border: #ddd3d5;
-  --input: #c9c8c2;
+  --border: #c8e6d2;
+  --input: #a3d9b5;
   --ring: var(--primary-cta);
 
   --font-heading: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -345,11 +345,11 @@
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
-  --secondary: #ece4e5;
+  --secondary: #e1f3e7;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #efe8e9;
-  --muted-foreground: #5d4a52;
-  --border: #ddd3d5;
+  --muted: #e6f4ea;
+  --muted-foreground: #205c3c;
+  --border: #c8e6d2;
   --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
   --ring: var(--deep-foreground);
   background-color: var(--background);

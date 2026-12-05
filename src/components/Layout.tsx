@@ -64,15 +64,15 @@ export default function Layout() {
               title: "Services",
               links: [
                 {
-                  text: "Landscape Design & Turf",
+                  text: "Weekly Residential Mowing",
                   href: "#services"
                 },
                 {
-                  text: "Lawn Maintenance & Sod",
+                  text: "Commercial Grass Cutting",
                   href: "#services"
                 },
                 {
-                  text: "Irrigation & Water Care",
+                  text: "Bi-Weekly Lawn Edging",
                   href: "#services"
                 }
               ]
