@@ -113,7 +113,7 @@ const ContactTickForm = ({
         </div>
         <div className="relative lg:self-center">
           <AssembleOnClickCard
-            imageSrc="https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-shm588wd.jpg"
+            imageSrc="https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-shm588wd.jpg?_wi=1"
             imageAlt="Landscaped lawn with stone walkway, small pond and Japanese maple tree"
             caption="Auburn, AL 36830 • Professional Lawn Mowing"
             className="aspect-[4/3] w-full shadow-lg border border-border/40"
