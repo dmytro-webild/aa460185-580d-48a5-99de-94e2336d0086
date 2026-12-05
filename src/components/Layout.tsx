@@ -114,8 +114,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 Pro Lawns Inc. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg?_wi=2"
-          imageAlt="Well-maintained green lawn in Auburn Alabama"
+          imageSrc="https://img.b2bpic.net/free-photo/young-bald-call-center-man-wearing-headset-sitting-desk-with-work-tools-isolated-purple-background_141793-84944.jpg"
+          imageAlt="Young bald call center man wearing headset sitting at desk with work tools isolated on purple background"
           ariaLabel="Site footer"
         />
       </footer>
