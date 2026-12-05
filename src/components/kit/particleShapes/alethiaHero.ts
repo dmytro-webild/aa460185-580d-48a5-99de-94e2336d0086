@@ -4,6 +4,23 @@ import { cloud, rnd, type Add } from "./sample";
 import { between, box, cyl, cylX, cylZ, extrude, lathe, scatter } from "./parts";
 import { TRADE_HERO, canopyTree, treeAvenue } from "./trades";
 import type { ParticleRole, ShapeBuilder } from "./types";
+import genrefData from "./genref-2.json";
+
+export const mowerShape: ShapeBuilder = (count: number) => {
+  const src = (genrefData as { positions: number[] }).positions;
+  const numSrcPoints = Math.floor(src.length / 3);
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const srcIdx = (i % numSrcPoints) * 3;
+    positions[i * 3 + 0] = src[srcIdx + 0];
+    positions[i * 3 + 1] = src[srcIdx + 1];
+    positions[i * 3 + 2] = src[srcIdx + 2];
+  }
+  return {
+    positions,
+    motion: "drift",
+  };
+};
 
 const shape = (build: (add: Add) => void, edge = 0.4): ShapeBuilder => (count) => cloud(build, count, edge);
 
@@ -267,7 +284,7 @@ export const lakeIsland = shape((add) => {
   }
 }, 0.5);
 
-const riverRidge = shape((add) => {
+export const _riverRidge = shape((add) => {
   const W = 5.8;
   const y = (x: number, z: number) => 1.35 * ridge(x * 1.9, z) - 0.3;
   const rows = [-1.8, -1.0, -0.2, 0.6];
@@ -582,8 +599,8 @@ const heartPulse = shape((add) => {
 export type AlethiaRole = ParticleRole | "visit";
 
 export const ALETHIA_ROLES: Record<string, Partial<Record<AlethiaRole, ShapeBuilder>>> = {
-  earth: { overview: lakeIsland, scan: grove, visit: riverRidge },
-  landscaping: { overview: treeAvenue, scan: canopyTree, visit: riverRidge },
+  earth: { overview: lakeIsland, scan: grove, close: mowerShape, visit: mowerShape },
+  landscaping: { overview: treeAvenue, scan: canopyTree, close: mowerShape, visit: mowerShape },
   energy: { overview: solarPanel, scan: turbine(0.3, 4.4), visit: solarPanel },
   architecture: { overview: house, scan: crane, close: turning(house), visit: skyline(false) },
   health: { overview: medCross, scan: tilted(helix, -0.7), visit: heartPulse },
@@ -593,14 +610,14 @@ export const ALETHIA_ROLES: Record<string, Partial<Record<AlethiaRole, ShapeBuil
 };
 
 const HERO: Record<string, (wide: boolean) => ShapeBuilder> = {
-  earth: hills,
+  earth: () => mowerShape,
   energy: windRow,
   architecture: skyline,
   health: dna,
   tech: chipBoard,
   finance: candleChart,
   logistics: truck,
-  landscaping: hills,
+  landscaping: () => mowerShape,
   ...TRADE_HERO,
 };
 

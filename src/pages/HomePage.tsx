@@ -18,52 +18,52 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
         <HeroParticleIsland
-          title="Auburn's trusted team for healthy grounds"
-          description="Pro Lawns Inc brings 33 years of custom landscaping, irrigation, and steady lawn care to Auburn properties."
+          title="Auburn's Premier Grass Mowing & Lawn Cutting Specialists"
+          description="Pro Lawns Inc brings 33 years of dedicated, precision lawn mowing, grass cutting, and sharp edge trimming to residential and commercial properties across Auburn, AL."
           primaryButton={{
-            text: "Get a quote",
+            text: "Request Mowing Quote",
             href: "#contact"
           }}
           readoutValue={33}
           readoutUnit="years"
-          readoutCaption="Serving Auburn grounds since 1990"
-          scrollHint="Explore services"
+          readoutCaption="Mowing Auburn lawns since 1990"
+          scrollHint="Explore mowing services"
           introDelay={1.4}
         />
       </div>
 
       <div id="services" data-webild-section="ServicesFieldCards" data-webild-section-id="ServicesFieldCards-1" data-section="services">
         <ServicesFieldCards
-          tag="Core capabilities"
-          title="Built for Auburn soil and sunshine"
+          tag="Grass Mowing Services"
+          title="Specialized Lawn & Grass Mowing Services"
           items={[
             {
-              label: "Landscape & Design",
-              title: "Custom Landscape Design & Turf",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796432220965-x71ks7qp.jpg",
-              imageAlt: "Custom Landscape Design & Turf",
-              description: "Design, tree planting, and synthetic grass for putting greens and play spaces."
+              label: "Weekly Mowing",
+              title: "Residential Weekly Lawn Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/lush-green-grass-texture_84443-73808.jpg",
+              imageAlt: "Lush Green Grass Texture",
+              description: "Precision lawn mowing, sharp perimeter edging, and thorough sidewalk blowdown for pristine Auburn homes."
             },
             {
-              label: "Lawn Care",
-              title: "Full Lawn Care & Sod Drainage",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796432221077-6yt8wjl4.jpg",
-              imageAlt: "Full Lawn Care & Sod Drainage",
-              description: "Regular mowing, sod installation, curbing, and yard drainage solutions."
+              label: "Commercial Mowing",
+              title: "Commercial Property Grass Cutting",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
-              label: "Water Systems",
-              title: "Smart Irrigation & Lake Care",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796432221035-hhbpm8n3.jpg",
-              imageAlt: "Smart Irrigation & Lake Care",
-              description: "Efficient sprinkler systems and complete lake management for healthy lawns."
+              label: "Flexible Cuts",
+              title: "Bi-Weekly Lawn Cut & Edging",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
-              label: "Hardscapes & Care",
-              title: "Hardscapes & Pest Control",
-              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
-              imageAlt: "Gardening",
-              description: "Custom hardscaping, weed and pest controls, plus seasonal property care."
+              label: "Field & Acreage",
+              title: "Large Acreage & Field Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
           ]}
         />
@@ -71,50 +71,50 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryFieldRail" data-webild-section-id="GalleryFieldRail-1" data-section="gallery" data-scene>
         <GalleryFieldRail
-          tag="Auburn Field Work"
-          title="Our Work Across Auburn"
+          tag="Auburn Lawn Work"
+          title="Pristine Stripes & Sharp Edges Across Auburn"
           items={[
             {
-              title: "Custom Turf & Sod Care",
+              title: "Residential Lawn Mowing",
               readout: "1000+ Lawns",
-              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-small-purple-wild-flowers-growing-sunny-field_181624-32717.jpg",
-              imageAlt: "Vertical shot of small purple wild flowers growing in the sunny field"
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858218.jpg",
+              imageAlt: "Natural grass close up"
             },
             {
-              title: "Precision Hedge Trimming",
+              title: "Precision Perimeter Edging",
               readout: "33 Years",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-shot-hand-trowel-green-grass_181624-26501.jpg",
-              imageAlt: "trowel stuck in green grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/covered-ground-lawn_1122-882.jpg",
+              imageAlt: "Covered ground of lawn"
             },
             {
-              title: "Irrigation Systems",
-              readout: "100% Custom",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg?_wi=1",
-              imageAlt: "metal rake on green grass"
+              title: "Commercial Turf Mowing",
+              readout: "100% Focused",
+              imageSrc: "https://img.b2bpic.net/free-photo/path-leads-white-building-green-hill_1304-3762.jpg",
+              imageAlt: "Path leads to the white building in green hill"
             },
             {
-              title: "Soil & Garden Planting",
+              title: "Acreage & Field Cutting",
               readout: "557 Temple St",
-              imageSrc: "https://img.b2bpic.net/free-photo/fork-harrows-grass_1339-7748.jpg",
-              imageAlt: "hand fork tool on grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-beautiful-trees-grass-covered-hill-bright-sky_181624-9266.jpg",
+              imageAlt: "High angle shot of the beautiful trees on a grass-covered hill under the bright sky"
             },
             {
-              title: "Hardscape & Shrub Care",
-              readout: "5 Star Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/relaxing-fume-banking-adult-absence_1134-936.jpg",
-              imageAlt: "Trimming property hedge neatly"
+              title: "Estate Grass Maintenance",
+              readout: "5 Star Rated",
+              imageSrc: "https://img.b2bpic.net/free-photo/panoramic-shot-golf-course-otocec-slovenia-sunny-summer-day_181624-13786.jpg",
+              imageAlt: "Panoramic shot of a golf course in Otocec, Slovenia on a sunny summer day"
             },
             {
-              title: "Commercial Lawn Service",
+              title: "Sidewalk Debris Blowdown",
               readout: "Auburn AL",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-growing-cultivating-plants-indoors_23-2149854864.jpg",
-              imageAlt: "Man growing and cultivating plants indoors"
+              imageSrc: "https://img.b2bpic.net/free-photo/green-grass-surface_1137-68.jpg",
+              imageAlt: "Green grass surface"
             },
             {
-              title: "Yard Drainage Solutions",
+              title: "Custom Cutting Height",
               readout: "1990 Founded",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796432221476-2ky29k40.jpg",
-              imageAlt: "Yard Drainage Solutions"
+              imageSrc: "https://img.b2bpic.net/free-photo/fenced-field-with-green-grass_1353-148.jpg",
+              imageAlt: "Fenced field with green grass"
             }
           ]}
         />
@@ -123,27 +123,27 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutParticleMast" data-webild-section-id="AboutParticleMast-1" data-section="about">
         <AboutParticleMast
           label="Why Pro Lawns"
-          title="Thirty Three Years Serving Auburn Grounds"
+          title="Thirty-Three Years Dedicated Exclusively to Lawn Mowing"
           items={[
             {
-              title: "Owner Brent Truitt leads custom lawn and landscape installations."
+              title: "Locally owned team dedicated exclusively to professional lawn and grass mowing."
             },
             {
-              title: "Complete commercial and residential seasonal property care programs."
+              title: "Dedicated weekly and bi-weekly mowing schedules tailored to your turf's seasonal growth."
             },
             {
-              title: "Precision irrigation systems designed for East Alabama soil."
+              title: "Commercial-grade zero-turn mowers delivering clean cuts and sharp lawn stripes."
             },
             {
-              title: "Tailored hardscape construction and comprehensive yard drainage."
+              title: "Every mowing service includes edge trimming, string clipping, and complete hard surface blowdown."
             }
           ]}
-          scanLabel="Auburn Lawn"
-          scanMeta="Turf Health"
+          scanLabel="Mower Health"
+          scanMeta="Turf Cut"
           meterValue={33}
           meterUnit="yrs"
           readout={{
-            label: "Local Auburn projects",
+            label: "Lawns mowed in Auburn",
             value: 1000,
             suffix: "+"
           }}
@@ -153,39 +153,39 @@ export default function HomePage() {
       <div id="testimonial" data-webild-section="TestimonialCaseSlider" data-webild-section-id="TestimonialCaseSlider-1" data-section="testimonial">
         <TestimonialCaseSlider
           tag="Client Reviews"
-          title="What Auburn property owners say"
+          title="What Auburn homeowners & businesses say"
           items={[
             {
-              quote: "Brent and his crew solved our yard drainage issues completely. Our grass looks incredible now.",
+              quote: "Brent and his crew have been mowing our lawn every Thursday for two years. Always on time, super clean stripes, and the edges look razor sharp.",
               name: "Luke Kelly",
-              role: "Homeowner in Auburn",
-              label: "Yard Drainage",
-              imageSrc: "https://img.b2bpic.net/free-photo/aerial-view-lush-green-lawn-bordered-by-dense-forest_1308-189497.jpg",
-              imageAlt: "Aerial View of a Lush Green Lawn Bordered by Dense Forest"
+              role: "Auburn Homeowner",
+              label: "Weekly Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-image-fresh-spring-green-grass_1232-4933.jpg",
+              imageAlt: "Close-up image of fresh spring green grass ."
             },
             {
-              quote: "Pro Lawns handles our office grounds year-round. They are punctual, thorough, and very responsive.",
+              quote: "Pro Lawns handles our office park grass mowing. They are punctual, thorough, and leave our property looking immaculate every single week.",
               name: "Abigail Reid",
               role: "Commercial Property Manager",
-              label: "Commercial Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/fairy-garden_1142-828.jpg",
-              imageAlt: "Fairy garden"
+              label: "Commercial Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-attractive-modern-stylish-man-casual-cloth-hat-sunglasses-sitting-park-green-grass-eating-red-apple_158538-1997.jpg",
+              imageAlt: "portrait of young attractive modern stylish man in casual cloth in hat in sunglasses sitting in the park in green grass "
             },
             {
-              quote: "The synthetic turf putting green they installed in our backyard is top quality. Highly recommended!",
+              quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
               name: "Owen Carter",
               role: "Residential Client",
-              label: "Synthetic Turf",
-              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858214.jpg",
-              imageAlt: "Natural grass close up"
+              label: "Lawn Care",
+              imageSrc: "https://img.b2bpic.net/free-photo/fresh-grass_1122-414.jpg",
+              imageAlt: "Fresh grass"
             },
             {
-              quote: "Great communication, clear pricing, and excellent irrigation work. They saved our lawn this summer.",
+              quote: "Great communication, fair pricing, and flawless grass cutting every single time. They never miss a week and always blow off the driveway.",
               name: "Molly Shaw",
               role: "Auburn Resident",
-              label: "Irrigation Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/green-grass_181624-12702.jpg",
-              imageAlt: "Green grass"
+              label: "Grass Cutting",
+              imageSrc: "https://img.b2bpic.net/free-photo/daisy-flowers-from-netherlands-holland_58702-16327.jpg",
+              imageAlt: "Daisy flowers from the Netherlands Holland"
             }
           ]}
         />
@@ -194,31 +194,31 @@ export default function HomePage() {
       <div id="faq" data-webild-section="FaqNumberedRows" data-webild-section-id="FaqNumberedRows-1" data-section="faq">
         <FaqNumberedRows
           tag="Questions"
-          title="Frequently asked questions"
+          title="Frequently asked questions about our mowing service"
           items={[
             {
-              title: "What areas do you serve in Lee County?",
-              description: "We provide complete lawn care, irrigation, and landscape installation throughout Auburn, AL, and surrounding Lee County communities for both residential homes and commercial properties."
+              title: "What areas do you serve in Lee County for grass mowing?",
+              description: "We provide professional lawn mowing, grass cutting, and edging throughout Auburn, AL, and surrounding Lee County communities for both residential homes and commercial properties."
             },
             {
-              title: "Do you offer custom landscape design and synthetic grass?",
-              description: "Yes. Our team designs and installs custom plant beds, sod, shade trees, hardscape pavers, and synthetic turf tailored for putting greens or low-maintenance pet and play spaces."
+              title: "Do you offer weekly and bi-weekly lawn mowing schedules?",
+              description: "Yes! We offer flexible weekly and bi-weekly grass cutting plans customized for your lawn's growth rate and preferred appearance."
             },
             {
-              title: "How do I request a free lawn estimate?",
-              description: "You can reach owner Brent Truitt's team directly by calling (334) 821-5296 or emailing prolawnsinc@ymail.com. We schedule prompt on-site property assessments."
+              title: "How do I request a free lawn mowing quote?",
+              description: "You can reach owner Brent Truitt's team directly by calling (334) 821-5296 or emailing prolawnsinc@ymail.com. We provide prompt on-site mowing estimates."
             },
             {
-              title: "What lawn maintenance and water management services are included?",
-              description: "We handle comprehensive mowing, edging, shrub pruning, weed control, fertilizer applications, complete irrigation installation, repairs, and lake management solutions."
+              title: "Is string trimming and sidewalk blowdown included with mowing?",
+              description: "Yes! Every single mowing service includes sharp perimeter edging along walkways, string trimming around trees and fences, and thorough blowdown of all grass clippings."
             },
             {
-              title: "Are you licensed for chemical applications and commercial property care?",
-              description: "Yes, Pro Lawns Inc is fully licensed and insured for professional pesticide and herbicide applications, offering year-round maintenance contracts for commercial properties."
+              title: "What equipment do you use for lawn mowing?",
+              description: "We utilize commercial-grade zero-turn and walk-behind mowers equipped with sharp, balanced blades to promote healthy turf growth and pristine striped patterns."
             },
             {
-              title: "How long has Pro Lawns Inc been serving Auburn?",
-              description: "We have been locally owned and operated at 557 Temple St in Auburn since 1990, bringing over 33 years of dedicated landscape experience to every job."
+              title: "How long has Pro Lawns Inc been mowing lawns in Auburn?",
+              description: "We have been locally owned and operated at 557 Temple St in Auburn since 1990, bringing over 33 years of dedicated grass mowing experience to Auburn property owners."
             }
           ]}
         />
@@ -226,17 +226,17 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactTickForm" data-webild-section-id="ContactTickForm-1" data-section="contact">
         <ContactTickForm
-          title="Request Your Free Lawn Quote"
-          submitText="Request Quote"
-          successText="Thank you. Our team will contact you shortly."
+          title="Request Your Free Lawn Mowing Quote"
+          submitText="Request Mowing Quote"
+          successText="Thank you. Our mowing team will contact you shortly."
           readout="Auburn, AL 36830"
           sendingText="Sending quote request..."
-          errorText="Could not send. Please call us."
+          errorText="Could not send. Please call us at (334) 821-5296."
           labels={{
             name: "Full Name",
             email: "Email Address",
             company: "Property Address",
-            message: "Services Needed"
+            message: "Lawn Size / Mowing Details"
           }}
         />
       </div>

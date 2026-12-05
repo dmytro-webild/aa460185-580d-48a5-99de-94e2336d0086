@@ -1,6 +1,6 @@
 import { rnd } from "./sample";
 import { scatter } from "./parts";
-import { grove, hills, lakeIsland } from "./alethiaHero";
+import { grove, lakeIsland, mowerShape } from "./alethiaHero";
 import { landscapingRoles } from "./trades";
 import type { ParticleSet, ShapeBuilder } from "./types";
 
@@ -20,8 +20,6 @@ const asPlan = (s: ShapeBuilder): ShapeBuilder => async (count) => {
   return { positions: p, motion: "static" };
 };
 
-const spinning = (s: ShapeBuilder): ShapeBuilder => async (count) => ({ ...(await s(count)), motion: "spin" });
-
 const stratus: ShapeBuilder = (count) => {
   const bands = [-0.55, -0.15, 0.2, 0.5];
   return scatter(count, "flow", (v) => {
@@ -37,11 +35,11 @@ export const earth: ParticleSet = {
   id: "earth",
   label: "Earth",
   industries: ["environmental", "environment", "agriculture", "farming", "agritech", "forestry", "land management", "conservation", "carbon", "sustainability"],
-  hero: hills(true),
+  hero: mowerShape,
   overview: asPlan(lakeIsland),
   scan: grove,
   ambient: stratus,
-  close: spinning(lakeIsland),
+  close: mowerShape,
   scanBox: true,
   heroLayout: "stacked",
   heroDensity: 0.74,
@@ -50,6 +48,8 @@ export const earth: ParticleSet = {
 export const landscaping: ParticleSet = {
   ...earth,
   ...landscapingRoles,
+  hero: mowerShape,
+  close: mowerShape,
   id: "landscaping",
   label: "Landscaping",
   industries: ["landscaping", "gardening", "lawn care", "tree service"],
