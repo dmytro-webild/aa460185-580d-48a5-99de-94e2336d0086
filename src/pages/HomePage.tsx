@@ -40,29 +40,29 @@ export default function HomePage() {
             {
               label: "Weekly Mowing",
               title: "Residential Weekly Lawn Mowing",
-              imageSrc: "photo://freshly mowed green lawn with clean stripes",
-              imageAlt: "Residential Weekly Lawn Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/lush-green-grass-texture_84443-73808.jpg",
+              imageAlt: "Lush Green Grass Texture",
               description: "Precision lawn mowing, sharp perimeter edging, and thorough sidewalk blowdown for pristine Auburn homes."
             },
             {
               label: "Commercial Mowing",
               title: "Commercial Property Grass Cutting",
-              imageSrc: "photo://commercial riding lawn mower cutting grass",
-              imageAlt: "Commercial Property Grass Cutting",
+              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
+              imageAlt: "commercial riding lawn mower cutting grass",
               description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
               label: "Flexible Cuts",
               title: "Bi-Weekly Lawn Cut & Edging",
-              imageSrc: "photo://lawn mower cutting green grass lawn",
-              imageAlt: "Bi-Weekly Lawn Cut & Edging",
+              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
+              imageAlt: "lawn mower cutting green grass lawn",
               description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
               label: "Field & Acreage",
               title: "Large Acreage & Field Mowing",
-              imageSrc: "photo://large tractor lawn mower cutting wide field",
-              imageAlt: "Large Acreage & Field Mowing",
+              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
+              imageAlt: "large tractor lawn mower cutting wide field",
               description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
           ]}
@@ -77,44 +77,44 @@ export default function HomePage() {
             {
               title: "Residential Lawn Mowing",
               readout: "1000+ Lawns",
-              imageSrc: "photo://neatly mowed green lawn with stripes",
-              imageAlt: "Residential Lawn Mowing"
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858218.jpg",
+              imageAlt: "Natural grass close up"
             },
             {
               title: "Precision Perimeter Edging",
               readout: "33 Years",
-              imageSrc: "photo://lawn mower cutting edge of grass lawn",
-              imageAlt: "Precision Perimeter Edging"
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-shot-hand-trowel-green-grass_181624-26501.jpg",
+              imageAlt: "lawn mower cutting edge of grass lawn"
             },
             {
               title: "Commercial Turf Mowing",
               readout: "100% Focused",
-              imageSrc: "photo://riding lawn mower on manicured grass",
-              imageAlt: "Commercial Turf Mowing"
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg?_wi=1",
+              imageAlt: "riding lawn mower on manicured grass"
             },
             {
               title: "Acreage & Field Cutting",
               readout: "557 Temple St",
-              imageSrc: "photo://wide lawn mowing on green field",
-              imageAlt: "Acreage & Field Cutting"
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-beautiful-trees-grass-covered-hill-bright-sky_181624-9266.jpg",
+              imageAlt: "High angle shot of the beautiful trees on a grass-covered hill under the bright sky"
             },
             {
               title: "Estate Grass Maintenance",
               readout: "5 Star Rated",
-              imageSrc: "photo://lush green freshly mowed lawn",
-              imageAlt: "Estate Grass Maintenance"
+              imageSrc: "https://img.b2bpic.net/free-photo/panoramic-shot-golf-course-otocec-slovenia-sunny-summer-day_181624-13786.jpg",
+              imageAlt: "Panoramic shot of a golf course in Otocec, Slovenia on a sunny summer day"
             },
             {
               title: "Sidewalk Debris Blowdown",
               readout: "Auburn AL",
-              imageSrc: "photo://clean green lawn after mowing",
-              imageAlt: "Sidewalk Debris Blowdown"
+              imageSrc: "https://img.b2bpic.net/free-photo/green-grass-surface_1137-68.jpg",
+              imageAlt: "Green grass surface"
             },
             {
               title: "Custom Cutting Height",
               readout: "1990 Founded",
-              imageSrc: "photo://green grass lawn background",
-              imageAlt: "Custom Cutting Height"
+              imageSrc: "https://img.b2bpic.net/free-photo/fenced-field-with-green-grass_1353-148.jpg",
+              imageAlt: "Fenced field with green grass"
             }
           ]}
         />
@@ -160,32 +160,32 @@ export default function HomePage() {
               name: "Luke Kelly",
               role: "Auburn Homeowner",
               label: "Weekly Mowing",
-              imageSrc: "photo://aerial view of lush mowed green lawn",
-              imageAlt: "Aerial view of lush mowed green lawn"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-image-fresh-spring-green-grass_1232-4933.jpg",
+              imageAlt: "Close-up image of fresh spring green grass ."
             },
             {
               quote: "Pro Lawns handles our office park grass mowing. They are punctual, thorough, and leave our property looking immaculate every single week.",
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "photo://commercial lawn mower on grass",
-              imageAlt: "Commercial lawn mower on grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/fairy-garden_1142-828.jpg",
+              imageAlt: "commercial lawn mower on grass"
             },
             {
               quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
               name: "Owen Carter",
               role: "Residential Client",
               label: "Lawn Care",
-              imageSrc: "photo://natural green grass lawn close up",
-              imageAlt: "Natural green grass lawn close up"
+              imageSrc: "https://img.b2bpic.net/free-photo/fresh-grass_1122-414.jpg",
+              imageAlt: "Fresh grass"
             },
             {
               quote: "Great communication, fair pricing, and flawless grass cutting every single time. They never miss a week and always blow off the driveway.",
               name: "Molly Shaw",
               role: "Auburn Resident",
               label: "Grass Cutting",
-              imageSrc: "photo://green mowed grass lawn",
-              imageAlt: "Green mowed grass lawn"
+              imageSrc: "https://img.b2bpic.net/free-photo/daisy-flowers-from-netherlands-holland_58702-16327.jpg",
+              imageAlt: "Daisy flowers from the Netherlands Holland"
             }
           ]}
         />
