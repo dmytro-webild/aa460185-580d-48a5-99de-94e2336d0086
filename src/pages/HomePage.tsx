@@ -40,29 +40,29 @@ export default function HomePage() {
             {
               label: "Weekly Mowing",
               title: "Residential Weekly Lawn Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/lush-green-grass-texture_84443-73808.jpg",
-              imageAlt: "Lush Green Grass Texture",
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858218.jpg",
+              imageAlt: "Natural grass close up",
               description: "Precision lawn mowing, sharp perimeter edging, and thorough sidewalk blowdown for pristine Auburn homes."
             },
             {
               label: "Commercial Mowing",
               title: "Commercial Property Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=1",
-              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              imageSrc: "https://img.b2bpic.net/free-photo/landscape-gardens-background-path-sidewalk_1203-5158.jpg",
+              imageAlt: "landscape gardens background path sidewalk",
               description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
               label: "Flexible Cuts",
               title: "Bi-Weekly Lawn Cut & Edging",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=2",
-              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              imageSrc: "https://img.b2bpic.net/free-photo/building-lake_1127-3045.jpg",
+              imageAlt: "building and lake",
               description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
               label: "Field & Acreage",
               title: "Large Acreage & Field Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg?_wi=3",
-              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
+              imageSrc: "https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756538.jpg",
+              imageAlt: "Contrasting outdoor texture design",
               description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
           ]}
@@ -77,14 +77,14 @@ export default function HomePage() {
             {
               title: "Residential Lawn Mowing",
               readout: "1000+ Lawns",
-              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858218.jpg",
-              imageAlt: "Natural grass close up"
+              imageSrc: "https://img.b2bpic.net/free-photo/green-leaves-grass-white-table_23-2147697966.jpg",
+              imageAlt: "Green leaves and grass on white table"
             },
             {
               title: "Precision Perimeter Edging",
               readout: "33 Years",
-              imageSrc: "https://img.b2bpic.net/free-photo/covered-ground-lawn_1122-882.jpg",
-              imageAlt: "Covered ground of lawn"
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-park_1417-1419.jpg",
+              imageAlt: "beautiful park"
             },
             {
               title: "Commercial Turf Mowing",
@@ -95,8 +95,8 @@ export default function HomePage() {
             {
               title: "Acreage & Field Cutting",
               readout: "557 Temple St",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-beautiful-trees-grass-covered-hill-bright-sky_181624-9266.jpg",
-              imageAlt: "High angle shot of the beautiful trees on a grass-covered hill under the bright sky"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-collects-leaves-cleans-park_1157-27388.jpg",
+              imageAlt: "Man collects leaves and cleans the park"
             },
             {
               title: "Estate Grass Maintenance",
@@ -107,14 +107,14 @@ export default function HomePage() {
             {
               title: "Sidewalk Debris Blowdown",
               readout: "Auburn AL",
-              imageSrc: "https://img.b2bpic.net/free-photo/green-grass-surface_1137-68.jpg",
-              imageAlt: "Green grass surface"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-raking-leaves-lawn-garden_259150-59025.jpg",
+              imageAlt: "Man raking leaves on lawn in garden"
             },
             {
               title: "Custom Cutting Height",
               readout: "1990 Founded",
-              imageSrc: "https://img.b2bpic.net/free-photo/fenced-field-with-green-grass_1353-148.jpg",
-              imageAlt: "Fenced field with green grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-professional-gardener-holding-trimmer-working-yard_342744-541.jpg",
+              imageAlt: "Portrait of professional gardener holding trimmer working in the yard"
             }
           ]}
         />
@@ -138,10 +138,6 @@ export default function HomePage() {
               title: "Every mowing service includes edge trimming, string clipping, and complete hard surface blowdown."
             }
           ]}
-          scanLabel="Mower Health"
-          scanMeta="Turf Cut"
-          meterValue={33}
-          meterUnit="yrs"
           readout={{
             label: "Lawns mowed in Auburn",
             value: 1000,
@@ -160,32 +156,32 @@ export default function HomePage() {
               name: "Luke Kelly",
               role: "Auburn Homeowner",
               label: "Weekly Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-image-fresh-spring-green-grass_1232-4933.jpg",
-              imageAlt: "Close-up image of fresh spring green grass ."
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-her-hat-park_23-2148242588.jpg",
+              imageAlt: "Woman holding her hat in the park"
             },
             {
               quote: "Pro Lawns handles our office park grass mowing. They are punctual, thorough, and leave our property looking immaculate every single week.",
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-attractive-modern-stylish-man-casual-cloth-hat-sunglasses-sitting-park-green-grass-eating-red-apple_158538-1997.jpg",
-              imageAlt: "portrait of young attractive modern stylish man in casual cloth in hat in sunglasses sitting in the park in green grass "
+              imageSrc: "https://img.b2bpic.net/free-photo/asian-female-adult-creative-designer-happiness-thinking-work-reserach-make-note-interesting-ideas-via-tablet-deviceasian-woman-wokring-casual-relax-her-home-studio-with-window-garden_609648-2704.jpg",
+              imageAlt: "Asian female adult creative designer happiness thinking work and reserach and make note of interesting ideas via tablet "
             },
             {
               quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
               name: "Owen Carter",
               role: "Residential Client",
               label: "Lawn Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/fresh-grass_1122-414.jpg",
-              imageAlt: "Fresh grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/caucasian-male-giving-note-african-american-male-park_181624-17026.jpg",
+              imageAlt: "Caucasian male giving a note to an African-American male at the park"
             },
             {
               quote: "Great communication, fair pricing, and flawless grass cutting every single time. They never miss a week and always blow off the driveway.",
               name: "Molly Shaw",
               role: "Auburn Resident",
               label: "Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/daisy-flowers-from-netherlands-holland_58702-16327.jpg",
-              imageAlt: "Daisy flowers from the Netherlands Holland"
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-people-working-as-real-estate-agents_23-2151064915.jpg",
+              imageAlt: "Side view people working as real estate agents"
             }
           ]}
         />
@@ -229,7 +225,6 @@ export default function HomePage() {
           title="Request Your Free Lawn Mowing Quote"
           submitText="Request Mowing Quote"
           successText="Thank you. Our mowing team will contact you shortly."
-          readout="Auburn, AL 36830"
           sendingText="Sending quote request..."
           errorText="Could not send. Please call us at (334) 821-5296."
           labels={{

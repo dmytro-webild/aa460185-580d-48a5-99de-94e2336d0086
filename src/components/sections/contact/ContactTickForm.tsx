@@ -4,8 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import CornerTicks from "@/components/kit/CornerTicks";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import AssembleOnClickCard from "@/components/animation/AssembleOnClickCard";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -29,7 +28,6 @@ const ContactTickForm = ({
   successText = "Thanks, we will reply within one business day.",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
-  readout = "45.52 N / 122.68 W",
   ariaLabel,
   className,
 }: ContactTickFormProps) => {
@@ -48,13 +46,12 @@ const ContactTickForm = ({
   return (
     <section aria-label={ariaLabel ?? title ?? "Contact"} className={cn("relative z-[1] bg-background py-[var(--section-space)] text-foreground", className)}>
       <div ref={rowRef} className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1rem,2vw,1.5rem)] lg:grid-cols-[1.15fr_1fr]">
-        <div className="relative p-[0.5rem]">
-          <CornerTicks show={rowIn} />
+        <div className="relative">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={rowIn || reduce ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: kit.base, ease: kit.ease }}
-            className="flex h-full flex-col rounded-[var(--radius-card)] bg-card px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1.75rem,4vw,3rem)] text-card-foreground"
+            className="flex h-full flex-col rounded-[var(--radius-card)] bg-card px-[clamp(1.25rem,4vw,3rem)] py-[clamp(1.75rem,4vw,3rem)] text-card-foreground shadow-sm"
           >
             {title && (
               <div className="-mb-[0.15em] overflow-y-clip pb-[0.15em]">
@@ -114,33 +111,13 @@ const ContactTickForm = ({
             </form>
           </motion.div>
         </div>
-        <div className="relative p-[0.5rem] lg:self-center">
-          <CornerTicks show={rowIn} delay={0.1} />
-          <motion.div
-            initial={reduce ? false : { clipPath: "inset(0 0 100% 0 round var(--radius-card))" }}
-            animate={rowIn || reduce ? { clipPath: "inset(0 0 0% 0 round var(--radius-card))" } : undefined}
-            transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
-            className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground"
-          >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
-            <ParticleBlock role="visit" turn={0.3} fill={0.9} className="absolute inset-0" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-[clamp(1rem,2.4vw,1.75rem)]">
-              <div className="absolute left-0 top-0 size-[1rem] border-l border-t border-accent" />
-              <div className="absolute right-0 top-0 size-[1rem] border-r border-t border-accent" />
-              <div className="absolute bottom-0 left-0 size-[1rem] border-b border-l border-accent" />
-              <div className="absolute bottom-0 right-0 size-[1rem] border-b border-r border-accent" />
-            </div>
-            {readout && (
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                animate={rowIn || reduce ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-                transition={{ duration: 0.4, ease: kit.ease, delay: 0.5 }}
-                className="absolute bottom-[clamp(1.5rem,3vw,2.5rem)] left-[clamp(1.5rem,3vw,2.5rem)] z-[3] whitespace-nowrap rounded-[var(--radius)] bg-accent px-1.5 py-1 font-mono text-[length:var(--text-label)] uppercase tabular-nums leading-none text-accent-foreground"
-              >
-                {readout}
-              </motion.p>
-            )}
-          </motion.div>
+        <div className="relative lg:self-center">
+          <AssembleOnClickCard
+            imageSrc="https://img.b2bpic.net/free-photo/man-cutting-grass-with-lawn-mover-back-yard_1303-22794.jpg"
+            imageAlt="Man cutting grass with lawn mover in the back yard"
+            caption="Serving Auburn, AL 36830"
+            className="aspect-[4/3] w-full"
+          />
         </div>
       </div>
     </section>
