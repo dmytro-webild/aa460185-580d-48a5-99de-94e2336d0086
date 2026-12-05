@@ -99,7 +99,7 @@ const AboutParticleMast = ({
         <div className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2 lg:items-start">
           <div ref={cardRef} className="relative lg:sticky lg:top-[clamp(5rem,12svh,7rem)]">
             <AssembleOnClickCard
-              imageSrc="https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-biphfvc9.jpg"
+              imageSrc="https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-biphfvc9.jpg?_wi=1"
               imageAlt="Brick home with manicured green lawn and stone retaining wall flower beds"
               caption="Lawns cut clean across Auburn, AL"
               className="aspect-square lg:aspect-auto lg:h-[min(40rem,74svh)] shadow-lg border border-border/40"
