@@ -114,8 +114,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 Pro Lawns Inc. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/young-bald-call-center-man-wearing-headset-sitting-desk-with-work-tools-isolated-purple-background_141793-84944.jpg"
-          imageAlt="Young bald call center man wearing headset sitting at desk with work tools isolated on purple background"
+          imageSrc="https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15544.jpg"
+          imageAlt="Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t"
           ariaLabel="Site footer"
         />
       </footer>
