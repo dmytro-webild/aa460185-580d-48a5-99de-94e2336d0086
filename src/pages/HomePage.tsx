@@ -40,29 +40,29 @@ export default function HomePage() {
             {
               label: "Weekly Mowing",
               title: "Residential Weekly Lawn Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858218.jpg",
-              imageAlt: "Natural grass close up",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-mowing-yard-close-up_23-2148579933.jpg",
+              imageAlt: "Woman mowing the yard close-up",
               description: "Precision lawn mowing, sharp perimeter edging, and thorough sidewalk blowdown for pristine Auburn homes."
             },
             {
               label: "Commercial Mowing",
               title: "Commercial Property Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/landscape-gardens-background-path-sidewalk_1203-5158.jpg",
-              imageAlt: "landscape gardens background path sidewalk",
+              imageSrc: "https://img.b2bpic.net/free-photo/tree-lawns_1136-307.jpg",
+              imageAlt: "tree and lawns",
               description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
               label: "Flexible Cuts",
               title: "Bi-Weekly Lawn Cut & Edging",
-              imageSrc: "https://img.b2bpic.net/free-photo/building-lake_1127-3045.jpg",
-              imageAlt: "building and lake",
+              imageSrc: "https://img.b2bpic.net/free-photo/aerial-topdown-view-tropical-resort-grounds-tennis-court_1308-191208.jpg",
+              imageAlt: "Aerial TopDown View of Tropical Resort Grounds and Tennis Court",
               description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
               label: "Field & Acreage",
               title: "Large Acreage & Field Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/contrasting-outdoor-texture-design_23-2149756538.jpg",
-              imageAlt: "Contrasting outdoor texture design",
+              imageSrc: "https://img.b2bpic.net/free-photo/green-grass_1417-1672.jpg",
+              imageAlt: "green grass",
               description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
           ]}
@@ -77,20 +77,20 @@ export default function HomePage() {
             {
               title: "Residential Lawn Mowing",
               readout: "1000+ Lawns",
-              imageSrc: "https://img.b2bpic.net/free-photo/green-leaves-grass-white-table_23-2147697966.jpg",
-              imageAlt: "Green leaves and grass on white table"
+              imageSrc: "https://img.b2bpic.net/free-photo/male-hands-cutting-bushes-with-big-scissors_651396-1549.jpg",
+              imageAlt: "Male hands cutting bushes with big scissors"
             },
             {
               title: "Precision Perimeter Edging",
               readout: "33 Years",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-park_1417-1419.jpg",
-              imageAlt: "beautiful park"
+              imageSrc: "https://img.b2bpic.net/free-photo/vintage-garden-nature-easter-light_1203-5618.jpg",
+              imageAlt: "vintage garden nature easter light"
             },
             {
               title: "Commercial Turf Mowing",
               readout: "100% Focused",
-              imageSrc: "https://img.b2bpic.net/free-photo/path-leads-white-building-green-hill_1304-3762.jpg",
-              imageAlt: "Path leads to the white building in green hill"
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-grass-close-up_23-2148858215.jpg",
+              imageAlt: "Natural grass close up"
             },
             {
               title: "Acreage & Field Cutting",
@@ -101,20 +101,20 @@ export default function HomePage() {
             {
               title: "Estate Grass Maintenance",
               readout: "5 Star Rated",
-              imageSrc: "https://img.b2bpic.net/free-photo/panoramic-shot-golf-course-otocec-slovenia-sunny-summer-day_181624-13786.jpg",
-              imageAlt: "Panoramic shot of a golf course in Otocec, Slovenia on a sunny summer day"
+              imageSrc: "https://img.b2bpic.net/free-photo/scissors-mower-isolated-white-background_1368-6164.jpg",
+              imageAlt: "scissors mower over isolated white background"
             },
             {
               title: "Sidewalk Debris Blowdown",
               readout: "Auburn AL",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-raking-leaves-lawn-garden_259150-59025.jpg",
-              imageAlt: "Man raking leaves on lawn in garden"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-handsome-cheerful-gardener-smiling-watering-taking-care-plants_176420-3835.jpg",
+              imageAlt: "Young handsome cheerful gardener smiling, watering, taking care of plants"
             },
             {
               title: "Custom Cutting Height",
               readout: "1990 Founded",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-professional-gardener-holding-trimmer-working-yard_342744-541.jpg",
-              imageAlt: "Portrait of professional gardener holding trimmer working in the yard"
+              imageSrc: "https://img.b2bpic.net/free-photo/reforestation-done-by-voluntary-group_23-2149500825.jpg",
+              imageAlt: "Reforestation done by voluntary group"
             }
           ]}
         />
@@ -156,32 +156,32 @@ export default function HomePage() {
               name: "Luke Kelly",
               role: "Auburn Homeowner",
               label: "Weekly Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-her-hat-park_23-2148242588.jpg",
-              imageAlt: "Woman holding her hat in the park"
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoors-portrait-young-attractive-bearded-caucasian-male-gardener-smiling-sitting-grass-garden_176420-19940.jpg",
+              imageAlt: "Outdoors portrait of young attractive bearded caucasian male gardener smiling, sitting on grass in garden."
             },
             {
               quote: "Pro Lawns handles our office park grass mowing. They are punctual, thorough, and leave our property looking immaculate every single week.",
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/asian-female-adult-creative-designer-happiness-thinking-work-reserach-make-note-interesting-ideas-via-tablet-deviceasian-woman-wokring-casual-relax-her-home-studio-with-window-garden_609648-2704.jpg",
-              imageAlt: "Asian female adult creative designer happiness thinking work and reserach and make note of interesting ideas via tablet "
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-serene-mid-adult-man-lying-grass_74855-19379.jpg",
+              imageAlt: "Portrait of serene mid adult man lying on grass"
             },
             {
               quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
               name: "Owen Carter",
               role: "Residential Client",
               label: "Lawn Care",
-              imageSrc: "https://img.b2bpic.net/free-photo/caucasian-male-giving-note-african-american-male-park_181624-17026.jpg",
-              imageAlt: "Caucasian male giving a note to an African-American male at the park"
+              imageSrc: "https://img.b2bpic.net/free-photo/happy-woman-enjoying-life-field-with-flowers-nature-beauty-blue-cloudy-sky-colorful-field-with-flowers-outdoor-lifestyle-freedom-concept-woman-summer-field_1391-668.jpg",
+              imageAlt: "Happy woman enjoying the life in the field with flowers. Nature beauty, blue cloudy sky and colorful field with flowers."
             },
             {
               quote: "Great communication, fair pricing, and flawless grass cutting every single time. They never miss a week and always blow off the driveway.",
               name: "Molly Shaw",
               role: "Auburn Resident",
               label: "Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-people-working-as-real-estate-agents_23-2151064915.jpg",
-              imageAlt: "Side view people working as real estate agents"
+              imageSrc: "https://img.b2bpic.net/free-photo/people-helping-each-other-community_23-2149139734.jpg",
+              imageAlt: "People helping each other in the community"
             }
           ]}
         />
