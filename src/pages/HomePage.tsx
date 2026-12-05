@@ -89,7 +89,7 @@ export default function HomePage() {
             {
               title: "Irrigation Systems",
               readout: "100% Custom",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg?_wi=1",
               imageAlt: "metal rake on green grass"
             },
             {
