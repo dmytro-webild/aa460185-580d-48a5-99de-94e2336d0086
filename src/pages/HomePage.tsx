@@ -47,22 +47,22 @@ export default function HomePage() {
             {
               label: "Commercial Mowing",
               title: "Commercial Property Grass Cutting",
-              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
-              imageAlt: "commercial riding lawn mower cutting grass",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Reliable, scheduled grass mowing contracts for office parks, HOA communities, and commercial grounds."
             },
             {
               label: "Flexible Cuts",
               title: "Bi-Weekly Lawn Cut & Edging",
-              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
-              imageAlt: "lawn mower cutting green grass lawn",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Tailored mowing frequency featuring clean line trimming along fences, flower beds, and walkways."
             },
             {
               label: "Field & Acreage",
               title: "Large Acreage & Field Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020455.jpg",
-              imageAlt: "large tractor lawn mower cutting wide field",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-green-wheat-fields-ukraine-green-wheat-sprouts-field-close-up-concept-ecology-protection-explore-world-s-beauty_169016-15541.jpg",
+              imageAlt: "Beautiful green wheat fields in Ukraine. Green wheat sprouts in a field, close-up. Concept ecology protection. Explore t",
               description: "Heavy-duty commercial mowers for large rural properties, open fields, and expansive grass estates."
             }
           ]}
@@ -83,14 +83,14 @@ export default function HomePage() {
             {
               title: "Precision Perimeter Edging",
               readout: "33 Years",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-shot-hand-trowel-green-grass_181624-26501.jpg",
-              imageAlt: "lawn mower cutting edge of grass lawn"
+              imageSrc: "https://img.b2bpic.net/free-photo/covered-ground-lawn_1122-882.jpg",
+              imageAlt: "Covered ground of lawn"
             },
             {
               title: "Commercial Turf Mowing",
               readout: "100% Focused",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-rake-grass_23-2148224033.jpg?_wi=1",
-              imageAlt: "riding lawn mower on manicured grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/path-leads-white-building-green-hill_1304-3762.jpg",
+              imageAlt: "Path leads to the white building in green hill"
             },
             {
               title: "Acreage & Field Cutting",
@@ -168,8 +168,8 @@ export default function HomePage() {
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "https://img.b2bpic.net/free-photo/fairy-garden_1142-828.jpg",
-              imageAlt: "commercial lawn mower on grass"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-attractive-modern-stylish-man-casual-cloth-hat-sunglasses-sitting-park-green-grass-eating-red-apple_158538-1997.jpg",
+              imageAlt: "portrait of young attractive modern stylish man in casual cloth in hat in sunglasses sitting in the park in green grass "
             },
             {
               quote: "Finding a reliable lawn mowing service in Auburn was tough until we hired Pro Lawns. They set the mower height perfectly so our lawn stays green and healthy.",
