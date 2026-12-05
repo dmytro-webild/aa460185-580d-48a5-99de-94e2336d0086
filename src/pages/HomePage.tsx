@@ -164,7 +164,7 @@ export default function HomePage() {
               name: "Abigail Reid",
               role: "Commercial Property Manager",
               label: "Commercial Mowing",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-biphfvc9.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-biphfvc9.jpg?_wi=2",
               imageAlt: "Brick home with manicured green lawn and stone retaining wall flower beds"
             },
             {
@@ -172,7 +172,7 @@ export default function HomePage() {
               name: "Owen Carter",
               role: "Residential Client",
               label: "Lawn Care",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-shm588wd.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MNd9Ru0ZtjrRwFXDuhHNhyymjl/uploaded-1796433698040-shm588wd.jpg?_wi=2",
               imageAlt: "Landscaped lawn with stone walkway, small pond and Japanese maple tree"
             },
             {
